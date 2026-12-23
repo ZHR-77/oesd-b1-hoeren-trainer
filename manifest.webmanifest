@@ -1,11 +1,11 @@
 {
-  "name": "ÖSD B1 Hören Smart Trainer V13 Ultimate",
-  "short_name": "ÖSD Hören V13",
-  "start_url": "/oesd-b1-hoeren-trainer/",
-  "scope": "/oesd-b1-hoeren-trainer/",
+  "name": "ÖSD B1 Hören – Texttrainer V2",
+  "short_name": "ÖSD B1",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#f7faf7",
-  "theme_color": "#58cc02",
+  "background_color": "#f4f7fa",
+  "theme_color": "#142c43",
   "icons": [
     {
       "src": "app-icon-192.png",
