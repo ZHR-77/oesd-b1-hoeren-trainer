@@ -18,3 +18,6 @@ V2 verwendet einen separaten lokalen Speicher; alte Ergebnisse und arabische Üb
 ## Smoke-Test
 
 `node test.cjs` prüft Datenbestand, Navigation, Bewertung und Merkliste mit einer simulierten Browser-Umgebung.
+
+## Launch identity
+Original app icon and illustrative Nador–Darmstadt launch map. Country geography: Natural Earth, public domain (https://www.naturalearthdata.com/). City locations: GeoNames. Route is symbolic, not navigation advice.

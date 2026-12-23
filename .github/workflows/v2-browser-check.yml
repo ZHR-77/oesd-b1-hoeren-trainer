@@ -1,7 +1,7 @@
 name: V2 browser smoke test
 on:
   push:
-    branches: [v2-redesign]
+    branches: [v2-redesign, v2-journey-brand]
 permissions:
   contents: read
 jobs:
@@ -33,6 +33,11 @@ jobs:
                 const errors=[];
                 page.on('pageerror',e=>errors.push(e.message));
                 await page.goto('http://127.0.0.1:8765/#home');
+                await page.locator('#launch-splash').waitFor({state:'visible'});
+                assert.equal(await page.locator('.launch-map').evaluate(async img=>{await img.decode();return img.naturalWidth}),700);
+                await page.screenshot({path:name+'-splash.png'});
+                if(name==='phone') await page.locator('#skip-splash').click();
+                await page.locator('#launch-splash').waitFor({state:'hidden'});
                 await page.getByRole('heading',{name:'Dein nächster Übungssatz'}).waitFor();
                 const check = async () => {
                   const dimensions=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth}));
