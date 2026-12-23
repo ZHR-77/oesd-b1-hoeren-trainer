@@ -1,7 +1,7 @@
 name: V2 browser smoke test
 on:
   push:
-    branches: [v2-redesign, v2-journey-brand, fix-teil1-satz26-27]
+    branches: [v2-redesign, v2-journey-brand, fix-teil1-satz26-27, arabic-question-translations]
 permissions:
   contents: read
 jobs:
@@ -53,6 +53,11 @@ jobs:
                 await page.screenshot({path:name+'-library.png',fullPage:true});
                 await page.getByRole('button',{name:'Lernen',exact:true}).first().click();
                 await page.locator('.choice').first().waitFor();
+                await page.locator('.arabic-translation[dir=rtl]').waitFor({state:'visible'});
+                await page.locator('[data-translation]').click();
+                await page.locator('.arabic-translation').waitFor({state:'hidden'});
+                await page.locator('[data-translation]').click();
+                await page.locator('.arabic-translation').waitFor({state:'visible'});
                 await check();
                 await page.locator('.choice').first().click();
                 await page.locator('.feedback').waitFor();
