@@ -1,7 +1,7 @@
 name: V2 browser smoke test
 on:
   push:
-    branches: [v2-redesign, v2-journey-brand]
+    branches: [v2-redesign, v2-journey-brand, fix-teil1-satz26-27]
 permissions:
   contents: read
 jobs:
